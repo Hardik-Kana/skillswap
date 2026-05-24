@@ -1,0 +1,217 @@
+/* SkillSwap Micro-Scheduler Styles */
+
+:root {
+  --primary-blue: #1e40af;
+  --secondary-yellow: #facc15;
+  --gray-light: #f3f4f6;
+  --text-dark: #1f2937;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--gray-light);
+}
+
+        <div className="bg-white p-8 rounded-3xl shadow-xl">
+          <h3 className="text-2xl font-bold mb-4">Quick Session Booking</h3>
+
+          <div className="space-y-4">
+            <input
+              type="text"
+              placeholder="Search skill..."
+              className="w-full border rounded-xl p-3"
+            />
+
+            <select className="w-full border rounded-xl p-3">
+              <option>Select Category</option>
+              <option>Programming</option>
+              <option>Academic Skills</option>
+              <option>Productivity</option>
+            </select>
+
+            <input
+              type="date"
+              className="w-full border rounded-xl p-3"
+            />
+
+            <button className="w-full bg-green-600 text-white py-3 rounded-xl hover:bg-green-700 transition">
+              Search Sessions
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Cards */}
+      <section className="max-w-7xl mx-auto px-6 pb-12">
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-white p-6 rounded-3xl shadow-lg">
+            <h4 className="text-xl font-bold mb-2">Upcoming Sessions</h4>
+            <p className="text-gray-600">
+              View and manage your upcoming bookings.
+            </p>
+            <div className="mt-4 text-blue-700 font-semibold">
+              3 Sessions Scheduled
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-3xl shadow-lg">
+            <h4 className="text-xl font-bold mb-2">Your Ratings</h4>
+            <p className="text-gray-600">
+              Build credibility through peer feedback.
+            </p>
+            <div className="mt-4 text-yellow-500 font-semibold">
+              Average Rating: 4.9★
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-3xl shadow-lg">
+            <h4 className="text-xl font-bold mb-2">Messages</h4>
+            <p className="text-gray-600">
+              Chat with peers before your sessions.
+            </p>
+            <div className="mt-4 text-green-600 font-semibold">
+              5 New Messages
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Available Skills */}
+      <section className="bg-white py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-between items-center mb-8">
+            <h3 className="text-3xl font-bold">Available Micro-Skills</h3>
+            <button className="bg-blue-700 text-white px-5 py-2 rounded-xl hover:bg-blue-800">
+              View All
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {skills.map((skill, index) => (
+              <div
+                key={index}
+                className="border border-gray-200 rounded-3xl p-6 shadow hover:shadow-xl transition"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h4 className="text-2xl font-bold">{skill.name}</h4>
+                    <p className="text-gray-500">Hosted by {skill.user}</p>
+                  </div>
+                  <span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-semibold">
+                    {skill.rating}
+                  </span>
+                </div>
+
+                <div className="space-y-2 mb-6">
+                  <p>
+                    <strong>Duration:</strong> 15 Minutes
+                  </p>
+                  <p>
+                    <strong>Available:</strong> {skill.time}
+                  </p>
+                </div>
+
+                <button className="w-full bg-blue-700 text-white py-3 rounded-xl hover:bg-blue-800 transition">
+                  Book Session
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Messaging Preview */}
+      <section className="max-w-7xl mx-auto px-6 py-12">
+        <div className="bg-white rounded-3xl shadow-xl p-8">
+          <h3 className="text-3xl font-bold mb-6">Messaging Interface</h3>
+
+          <div className="border rounded-2xl p-4 bg-gray-50 space-y-4 max-w-3xl">
+            <div className="bg-blue-100 p-3 rounded-xl w-fit">
+              Hi! Looking forward to the Excel shortcuts session.
+            </div>
+
+            <div className="bg-green-100 p-3 rounded-xl w-fit ml-auto">
+              Great! I’ll show you 10 useful productivity tricks.
+            </div>
+
+            <div className="flex gap-2 pt-4">
+              <input
+                type="text"
+                placeholder="Type a message..."
+                className="flex-1 border rounded-xl p-3"
+              />
+              <button className="bg-blue-700 text-white px-6 rounded-xl hover:bg-blue-800">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Accessibility Features */}
+      <section className="bg-blue-50 py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <h3 className="text-3xl font-bold mb-8 text-center">
+            Accessibility Features
+          </h3>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="bg-white p-6 rounded-2xl shadow text-center">
+              <h4 className="font-bold mb-2">High Contrast</h4>
+              <p className="text-gray-600 text-sm">
+                Easy-to-read colours for visibility.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow text-center">
+              <h4 className="font-bold mb-2">Responsive Design</h4>
+              <p className="text-gray-600 text-sm">
+                Works across mobile and desktop devices.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow text-center">
+              <h4 className="font-bold mb-2">Keyboard Friendly</h4>
+              <p className="text-gray-600 text-sm">
+                Supports keyboard navigation.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow text-center">
+              <h4 className="font-bold mb-2">Simple Navigation</h4>
+              <p className="text-gray-600 text-sm">
+                Clear menus and labels for all users.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8 mt-12">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <h4 className="text-2xl font-bold">SkillSwap</h4>
+            <p className="text-gray-400 text-sm">
+              Empowering students through peer-to-peer learning.
+            </p>
+          </div>
+
+          <div className="flex gap-6 text-sm text-gray-300">
+            <span>About</span>
+            <span>Accessibility</span>
+            <span>Support</span>
+            <span>Contact</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
